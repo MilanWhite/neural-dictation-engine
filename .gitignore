@@ -2,3 +2,6 @@
 cuda_storage/
 *.log
 __pycache__/
+/microphone.txt
+/dictionary.txt
+/transcripts/
