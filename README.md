@@ -1,24 +1,26 @@
 # Neural Dictation Engine
 
-A local, barebones Wispr Flow-style dictation bar for Windows.
+Local dictation for Windows. Hold Caps Lock to talk and release it to paste.
 
-- **Hold Caps Lock**: talk, then release to insert the text.
-- **Double-tap Caps Lock**: hands-free. Press Caps Lock again to insert the text.
-- **Right-click the bar**: quit.
+## Requirements
 
-The pipeline is mic → Moonshine Small Streaming (CPU) → Quill 4B Q4_K_M through llama.cpp (CUDA) → pasted into the focused text box.
+- 64-bit Windows and Python 3.12
+- NVIDIA GPU with at least 8 GB of VRAM
+- 16 GB of system RAM for CPU cleanup
 
-## Setup (once)
-Requires Windows, Python 3.12 and an NVIDIA GPU (8 GB VRAM). Double-click `setup.bat`. It creates `.venv`, installs the dependencies and runs `download_models.py`, which downloads about 3 GB of models into `cuda_storage/`.
+## Dictation flow
+
+```mermaid
+flowchart LR
+    M["Microphone"] --> A["Qwen3-ASR 1.7B (GPU)"]
+    A --> C["Qwen3.5-9B cleanup (CPU by default)"]
+    C --> P["Paste into active app"]
+```
 
 ## Run
-Double-click `Start Dictation.vbs`. Caps Lock no longer toggles capitals while the app is running.
 
-## Layout
-- `dictation.py`: the whole app
-- `cuda_storage/stt/`: Moonshine Small Streaming model
-- `cuda_storage/llm/quill-4b-Q4_K_M.gguf`: cleanup LLM
-- `cuda_storage/llama.cpp/`: llama.cpp b12527, Windows CUDA 12.4 build
+Double-click these files in the project folder.
 
-## Notes
-Quill sometimes answers a dictated question or request instead of cleaning it up. A guard catches this. When the output contains many words you didn't say, the app inserts the raw Moonshine transcript with filler words removed. `dictation.log` records timings and errors only, never your text.
+1. `setup.bat` installs the dependencies and downloads the models. Run it once.
+2. `Start Dictation.vbs` starts the dictation bar.
+3. `Stop Dictation.bat` stops dictation.
